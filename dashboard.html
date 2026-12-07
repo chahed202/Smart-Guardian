@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | Smart Guardian</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at 20% 30%, #0a0a2a, #020210);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            padding-top: 80px;
+        }
+
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .gradient-sphere {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: floatSphere 20s infinite alternate ease-in-out;
+        }
+
+        .sphere-1 { width: 60vw; height: 60vw; background: radial-gradient(circle, rgba(168,85,247,0.4), transparent); top: -20vh; right: -20vw; }
+        .sphere-2 { width: 50vw; height: 50vw; background: radial-gradient(circle, rgba(236,72,153,0.3), transparent); bottom: -20vh; left: -20vw; animation-delay: -5s; }
+        .sphere-3 { width: 40vw; height: 40vw; background: radial-gradient(circle, rgba(0,200,255,0.2), transparent); top: 40%; left: 20%; animation-delay: -10s; }
+
+        @keyframes floatSphere {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+            100% { transform: translate(5%, 5%) scale(1.2); opacity: 0.6; }
+        }
+
+        .floating-particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+        .dashboard {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .welcome-card {
+            background: rgba(15, 15, 35, 0.4);
+            backdrop-filter: blur(20px);
+            border-radius: 48px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .welcome-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(168,85,247,0.2), rgba(236,72,153,0.2));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .welcome-icon i { font-size: 2.5rem; background: linear-gradient(135deg, #a855f7, #ec489a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .welcome-text h1 { font-size: 1.8rem; background: linear-gradient(135deg, #fff, #a855f7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .welcome-text p { color: rgba(255, 255, 255, 0.5); }
+
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .service-card { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border-radius: 30px; padding: 1.5rem; text-align: center; border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s; }
+        .service-card:hover { transform: translateY(-5px); border-color: rgba(168,85,247,0.5); }
+        .service-card i { font-size: 2rem; color: #a855f7; margin-bottom: 0.8rem; }
+        .service-card h3 { color: white; font-size: 1rem; margin-bottom: 0.3rem; }
+        .service-card p { color: rgba(255,255,255,0.5); font-size: 0.8rem; }
+
+        .info-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .info-card { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border-radius: 30px; padding: 1.5rem; border: 1px solid rgba(255,255,255,0.1); }
+        .card-header { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.8rem; }
+        .card-header i { font-size: 1.3rem; color: #a855f7; }
+        .card-header h3 { color: white; }
+        .status-badge { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.8rem; }
+        .red-dot { width: 10px; height: 10px; background: #ff4444; border-radius: 50%; animation: pulseRed 1.5s infinite; }
+        @keyframes pulseRed { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+        .info-item { display: flex; align-items: center; gap: 1rem; padding: 0.8rem; background: rgba(255,255,255,0.03); border-radius: 20px; margin-bottom: 0.8rem; }
+        .info-item i { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: rgba(168,85,247,0.15); border-radius: 12px; color: #a855f7; }
+        .info-label { font-size: 0.7rem; color: rgba(255,255,255,0.5); text-transform: uppercase; }
+        .info-value { font-size: 0.9rem; color: white; }
+
+        .sos-wrapper { display: flex; justify-content: center; margin: 2rem 0; }
+        .sos-btn { width: 200px; height: 200px; border-radius: 50%; background: linear-gradient(135deg, #ff4444, #cc0000); border: none; cursor: pointer; transition: all 0.3s; animation: sosGlow 2s infinite; }
+        @keyframes sosGlow { 0%,100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,68,68,0.7); } 50% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(255,68,68,0); } }
+        .sos-btn:hover { transform: scale(1.08); animation: none; }
+        .sos-inner { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; }
+        .sos-inner i { font-size: 3rem; margin-bottom: 0.5rem; }
+        .sos-inner span { font-size: 1.8rem; font-weight: 800; letter-spacing: 4px; }
+        .sos-inner small { font-size: 0.7rem; opacity: 0.8; }
+
+        .action-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem; }
+        .action-btn { padding: 0.8rem 2rem; border-radius: 40px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: white; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; }
+        .action-btn:hover { background: rgba(168,85,247,0.2); border-color: #a855f7; transform: translateY(-3px); }
+
+        @media (max-width: 768px) {
+            .dashboard { padding: 1rem; }
+            .sos-btn { width: 150px; height: 150px; }
+            .sos-inner i { font-size: 2rem; }
+            .sos-inner span { font-size: 1.3rem; }
+            .welcome-text h1 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="animated-bg">
+        <div class="gradient-sphere sphere-1"></div>
+        <div class="gradient-sphere sphere-2"></div>
+        <div class="gradient-sphere sphere-3"></div>
+    </div>
+
+    <div class="floating-particles" id="particles"></div>
+
+    <div id="navbar-placeholder"></div>
+
+    <div class="dashboard">
+        <div class="welcome-card" data-aos="fade-up">
+            <div class="welcome-icon"><i class="fas fa-shield-heart"></i></div>
+            <div class="welcome-text">
+                <h1 id="welcomeName">مرحباً، المستخدم</h1>
+                <p>أهلاً بك في لوحة التحكم - نظام الحماية الذكية</p>
+            </div>
+        </div>
+
+        <div class="services-grid" data-aos="fade-up" data-aos-delay="100">
+            <div class="service-card"><i class="fas fa-shield-alt"></i><h3>الحماية الأمنية</h3><p>نظام حماية متقدم</p></div>
+            <div class="service-card"><i class="fas fa-eye"></i><h3>المراقبة</h3><p>مراقبة مباشرة 24/7</p></div>
+            <div class="service-card"><i class="fas fa-bell"></i><h3>التنبيهات</h3><p>إشعارات فورية</p></div>
+            <div class="service-card"><i class="fas fa-lock"></i><h3>الخصوصية</h3><p>حماية البيانات</p></div>
+        </div>
+
+        <div class="info-row" data-aos="fade-up" data-aos-delay="200">
+            <div class="info-card">
+                <div class="card-header"><i class="fas fa-microchip"></i><h3>حالة النظام</h3></div>
+                <div class="status-badge"><div class="red-dot"></div><span style="color:#ff6666;">مغلق</span></div>
+                <div style="color:rgba(255,255,255,0.5); margin-bottom:1rem;"><i class="fas fa-clock"></i> منذ 5 دقائق</div>
+                <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:1rem;"><i class="fas fa-bell"></i> تنبيه جديد: <strong style="color:#4ade80;">0</strong></div>
+            </div>
+
+            <div class="info-card">
+                <div class="card-header"><i class="fas fa-user-astronaut"></i><h3>معلومات الحساب</h3></div>
+                <div class="info-item"><i class="fas fa-envelope"></i><div><div class="info-label">البريد الإلكتروني</div><div class="info-value" id="displayEmail">---</div></div></div>
+                <div class="info-item"><i class="fas fa-phone"></i><div><div class="info-label">رقم الهاتف</div><div class="info-value" id="displayPhone">---</div></div></div>
+                <div class="info-item"><i class="fas fa-id-card"></i><div><div class="info-label">نوع الحساب</div><div class="info-value">Premium</div></div></div>
+            </div>
+        </div>
+
+        <div class="sos-wrapper" data-aos="zoom-in" data-aos-delay="300">
+            <button class="sos-btn" id="sosBtn">
+                <div class="sos-inner">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>SOS</span>
+                    <small>اضغط للطوارئ</small>
+                </div>
+            </button>
+        </div>
+
+        <div class="action-buttons" data-aos="fade-up" data-aos-delay="400">
+            <a href="profile.html" class="action-btn"><i class="fas fa-edit"></i> تعديل المعلومات</a>
+            <a href="index.html" class="action-btn"><i class="fas fa-home"></i> الرئيسية</a>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, duration: 800 });
+
+        fetch('navbar.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('navbar-placeholder').innerHTML = data;
+            });
+
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const p = document.createElement('div');
+                p.style.position = 'absolute';
+                p.style.width = Math.random() * 4 + 1 + 'px';
+                p.style.height = p.style.width;
+                p.style.backgroundColor = `rgba(255,255,255,${Math.random() * 0.5})`;
+                p.style.borderRadius = '50%';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.animation = `floatParticle ${Math.random() * 10 + 5}s linear infinite`;
+                container.appendChild(p);
+            }
+        }
+        createParticles();
+
+        const saved = localStorage.getItem('userProfile');
+        if (saved) {
+            const data = JSON.parse(saved);
+            document.getElementById('welcomeName').innerHTML = `مرحباً، ${data.fullName || 'المستخدم'}`;
+            document.getElementById('displayEmail').innerHTML = data.email || '---';
+            document.getElementById('displayPhone').innerHTML = data.phone || '---';
+        }
+
+        document.getElementById('sosBtn').addEventListener('click', () => {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (pos) => alert(`🆘 تم إرسال تنبيه الطوارئ!\n📍 الموقع: ${pos.coords.latitude}, ${pos.coords.longitude}`),
+                    () => alert('❌ تعذر جلب الموقع')
+                );
+            } else {
+                alert('❌ المتصفح لا يدعم الموقع');
+            }
+        });
+    </script>
+    <style>
+        .floating-particles div { position: absolute; animation: floatParticle linear infinite; }
+        @keyframes floatParticle { 0% { transform: translateY(100vh) translateX(0); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-20vh) translateX(50px); opacity: 0; } }
+    </style>
+</body>
+</html>

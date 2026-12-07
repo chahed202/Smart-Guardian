@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عن التطبيق | Smart Guardian</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at 20% 30%, #0a0a2a, #020210);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            padding-top: 80px;
+        }
+
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .gradient-sphere {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: floatSphere 20s infinite alternate ease-in-out;
+        }
+
+        .sphere-1 { width: 60vw; height: 60vw; background: radial-gradient(circle, rgba(168,85,247,0.4), transparent); top: -20vh; right: -20vw; }
+        .sphere-2 { width: 50vw; height: 50vw; background: radial-gradient(circle, rgba(236,72,153,0.3), transparent); bottom: -20vh; left: -20vw; animation-delay: -5s; }
+        .sphere-3 { width: 40vw; height: 40vw; background: radial-gradient(circle, rgba(0,200,255,0.2), transparent); top: 40%; left: 20%; animation-delay: -10s; }
+
+        @keyframes floatSphere {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+            100% { transform: translate(5%, 5%) scale(1.2); opacity: 0.6; }
+        }
+
+        .floating-particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+        .content { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+
+        .hero-section { min-height: 80vh; display: flex; align-items: center; justify-content: center; text-align: center; }
+        .glass-card { background: rgba(15,15,35,0.4); backdrop-filter: blur(20px); border-radius: 60px; padding: 3rem 4rem; border: 1px solid rgba(255,255,255,0.1); max-width: 900px; width: 100%; }
+        .logo-icon { font-size: 4.5rem; background: linear-gradient(135deg, #a855f7, #ec489a); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 1rem; animation: glowPulse 2s infinite; }
+        @keyframes glowPulse { 0%,100% { filter: drop-shadow(0 0 10px rgba(168,85,247,0.5)); } 50% { filter: drop-shadow(0 0 30px rgba(168,85,247,0.8)); } }
+        h1 { font-size: 3rem; font-weight: 800; background: linear-gradient(135deg, #fff, #a855f7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .tagline { font-size: 1.2rem; color: rgba(255,255,255,0.7); margin-top: 1rem; }
+
+        .section-title { text-align: center; font-size: 2rem; color: white; margin: 3rem 0 2rem; }
+        .section-title span { background: linear-gradient(135deg, #a855f7, #ec489a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin: 2rem 0; }
+        .feature-card { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border-radius: 30px; padding: 2rem; text-align: center; border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s; }
+        .feature-card:hover { transform: translateY(-8px); border-color: rgba(168,85,247,0.5); }
+        .feature-card i { font-size: 2.5rem; color: #a855f7; margin-bottom: 1rem; }
+        .feature-card h3 { color: white; font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .feature-card p { color: rgba(255,255,255,0.5); font-size: 0.85rem; }
+
+        .stats-grid { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin: 2rem 0; }
+        .stat-card { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border-radius: 30px; padding: 2rem 3rem; text-align: center; min-width: 160px; }
+        .stat-number { font-size: 2.5rem; font-weight: 800; color: #a855f7; }
+        .stat-label { color: rgba(255,255,255,0.6); }
+
+        .contact-section { background: rgba(168,85,247,0.1); backdrop-filter: blur(20px); border-radius: 50px; padding: 3rem; text-align: center; margin: 3rem 0; border: 1px solid rgba(168,85,247,0.3); }
+        .contact-section h2 { color: white; font-size: 2rem; margin-bottom: 1rem; }
+        .contact-section p { color: rgba(255,255,255,0.6); margin-bottom: 2rem; }
+        .contact-info { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+        .contact-item { display: flex; align-items: center; gap: 0.8rem; color: white; }
+        .contact-item i { font-size: 1.3rem; color: #a855f7; }
+        .btn-cta { background: linear-gradient(135deg, #a855f7, #ec489a); color: white; border: none; padding: 1rem 2rem; border-radius: 50px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; }
+        .btn-cta:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(168,85,247,0.4); }
+
+        footer { text-align: center; padding: 2rem; color: rgba(255,255,255,0.4); border-top: 1px solid rgba(255,255,255,0.1); margin-top: 3rem; }
+
+        @media (max-width: 768px) {
+            .glass-card { padding: 2rem; margin: 1rem; }
+            h1 { font-size: 2rem; }
+            .section-title { font-size: 1.5rem; }
+            .stat-card { padding: 1rem 1.5rem; min-width: 120px; }
+            .stat-number { font-size: 1.5rem; }
+            .contact-section { padding: 2rem; margin: 2rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="animated-bg">
+        <div class="gradient-sphere sphere-1"></div>
+        <div class="gradient-sphere sphere-2"></div>
+        <div class="gradient-sphere sphere-3"></div>
+    </div>
+    <div class="floating-particles" id="particles"></div>
+
+    <div id="navbar-placeholder"></div>
+
+    <div class="content">
+        <section id="hero" class="hero-section" data-aos="fade-up">
+            <div class="glass-card">
+                <div class="logo-icon"><i class="fas fa-shield-heart"></i></div>
+                <h1>ثورتك في عالم الأمان</h1>
+                <p class="tagline">Smart Guardian ليس مجرد تطبيق... إنه رفيقك الذكي الذي يبقى معك في كل لحظة</p>
+            </div>
+        </section>
+
+        <section id="features" data-aos="fade-up">
+            <h2 class="section-title">لماذا <span>Smart Guardian</span>؟</h2>
+            <div class="features-grid">
+                <div class="feature-card"><i class="fas fa-bolt"></i><h3>استجابة فورية</h3><p>أقل من نصف ثانية تفصل بينك وبين المساعدة</p></div>
+                <div class="feature-card"><i class="fas fa-map-marked-alt"></i><h3>تحديد دقيق</h3><p>نظام GPS متطور يرسل موقعك بدقة متناهية</p></div>
+                <div class="feature-card"><i class="fas fa-lock"></i><h3>خصوصية مطلقة</h3><p>بياناتك مشفرة بالكامل ولا يراها إلا من تثق بهم</p></div>
+                <div class="feature-card"><i class="fas fa-headset"></i><h3>دعم 24/7</h3><p>فريق دعم متخصص جاهز لمساعدتك في أي وقت</p></div>
+            </div>
+        </section>
+
+        <section id="stats" data-aos="fade-up">
+            <h2 class="section-title">إحصائيات <span>تتحدث عن نفسها</span></h2>
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-number">10K+</div><div class="stat-label">مستخدم نشط</div></div>
+                <div class="stat-card"><div class="stat-number">24/7</div><div class="stat-label">حماية مستمرة</div></div>
+                <div class="stat-card"><div class="stat-number">98%</div><div class="stat-label">رضا المستخدمين</div></div>
+                <div class="stat-card"><div class="stat-number">0.5s</div><div class="stat-label">زمن الاستجابة</div></div>
+            </div>
+        </section>
+
+        <section id="contact" data-aos="fade-up">
+            <div class="contact-section">
+                <h2>تواصل معنا</h2>
+                <p>نحن هنا للإجابة عن جميع استفساراتك</p>
+                <div class="contact-info">
+                    <div class="contact-item"><i class="fas fa-envelope"></i><span>support@smartguardian.com</span></div>
+                    <div class="contact-item"><i class="fas fa-phone"></i><span>+312 660654251 </span></div>
+                    <div class="contact-item"><i class="fab fa-whatsapp"></i><span>+312 660654251 </span></div>
+                </div>
+                <a href="profile.html" class="btn-cta" style="margin-top: 2rem; display: inline-block;"><i class="fas fa-rocket"></i> ابدأ رحلتك الآن</a>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 Smart Guardian - حماية ذكية في كل وقت</p>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, duration: 800 });
+        fetch('navbar.html').then(res => res.text()).then(data => document.getElementById('navbar-placeholder').innerHTML = data);
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const p = document.createElement('div');
+                p.style.position = 'absolute';
+                p.style.width = Math.random() * 4 + 1 + 'px';
+                p.style.height = p.style.width;
+                p.style.backgroundColor = `rgba(255,255,255,${Math.random() * 0.5})`;
+                p.style.borderRadius = '50%';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.animation = `floatParticle ${Math.random() * 10 + 5}s linear infinite`;
+                container.appendChild(p);
+            }
+        }
+        createParticles();
+    </script>
+    <style>
+        .floating-particles div { position: absolute; animation: floatParticle linear infinite; }
+        @keyframes floatParticle { 0% { transform: translateY(100vh) translateX(0); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-20vh) translateX(50px); opacity: 0; } }
+    </style>
+</body>
+</html>

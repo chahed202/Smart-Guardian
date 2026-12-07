@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التنبيهات | Smart Guardian</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at 20% 30%, #0a0a2a, #020210);
+            min-height: 100vh;
+            padding-top: 80px;
+            position: relative;
+        }
+        .animated-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden; }
+        .gradient-sphere { position: absolute; border-radius: 50%; filter: blur(80px); animation: floatSphere 20s infinite alternate ease-in-out; }
+        .sphere-1 { width: 60vw; height: 60vw; background: radial-gradient(circle, rgba(168,85,247,0.4), transparent); top: -20vh; right: -20vw; }
+        .sphere-2 { width: 50vw; height: 50vw; background: radial-gradient(circle, rgba(236,72,153,0.3), transparent); bottom: -20vh; left: -20vw; animation-delay: -5s; }
+        .sphere-3 { width: 40vw; height: 40vw; background: radial-gradient(circle, rgba(0,200,255,0.2), transparent); top: 40%; left: 20%; animation-delay: -10s; }
+        @keyframes floatSphere { 0% { transform: translate(0, 0) scale(1); opacity: 0.3; } 100% { transform: translate(5%, 5%) scale(1.2); opacity: 0.6; } }
+        .floating-particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+        
+        .page-header { text-align: center; padding: 2rem; background: rgba(15,15,35,0.4); backdrop-filter: blur(20px); margin: 2rem; border-radius: 60px; border: 1px solid rgba(255,255,255,0.1); }
+        .page-header i { font-size: 4rem; background: linear-gradient(135deg, #a855f7, #ec489a); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 1rem; }
+        .page-header h1 { font-size: 2.5rem; background: linear-gradient(135deg, #fff, #a855f7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .page-header p { color: rgba(255,255,255,0.6); margin-top: 0.5rem; }
+
+        .content-container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .feature-box { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border-radius: 40px; padding: 2rem; margin-bottom: 2rem; border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s; }
+        .feature-box:hover { transform: translateY(-5px); border-color: rgba(168,85,247,0.5); }
+        .feature-box h2 { color: #a855f7; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.8rem; }
+        .feature-box p { color: rgba(255,255,255,0.7); line-height: 1.8; margin-bottom: 1rem; }
+
+        .alert-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+        .alert-card { background: rgba(255,255,255,0.05); border-radius: 30px; padding: 1.5rem; text-align: center; border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s; }
+        .alert-card:hover { transform: translateY(-5px); background: rgba(168,85,247,0.1); border-color: rgba(168,85,247,0.5); }
+        .alert-card i { font-size: 2.5rem; color: #a855f7; margin-bottom: 1rem; }
+        .alert-card h3 { color: white; margin-bottom: 0.5rem; }
+        .alert-card p { color: rgba(255,255,255,0.5); font-size: 0.85rem; }
+
+        .stats-alerts { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin: 2rem 0; }
+        .stat-box { background: rgba(168,85,247,0.1); border-radius: 30px; padding: 1.5rem; text-align: center; min-width: 150px; border: 1px solid rgba(168,85,247,0.3); }
+        .stat-box .number { font-size: 2rem; font-weight: 800; color: #a855f7; }
+        .stat-box .label { color: rgba(255,255,255,0.6); }
+
+        .btn-back { background: linear-gradient(135deg, #a855f7, #ec489a); color: white; border: none; padding: 0.8rem 2rem; border-radius: 50px; font-size: 1rem; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1rem; }
+        .btn-back:hover { transform: translateY(-3px); }
+
+        @media (max-width: 768px) {
+            .page-header h1 { font-size: 1.8rem; }
+            .content-container { padding: 1rem; }
+            .feature-box { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg"><div class="gradient-sphere sphere-1"></div><div class="gradient-sphere sphere-2"></div><div class="gradient-sphere sphere-3"></div></div>
+    <div class="floating-particles" id="particles"></div>
+    <div id="navbar-placeholder"></div>
+
+    <div class="page-header" data-aos="fade-up">
+        <i class="fas fa-bell"></i>
+        <h1>نظام التنبيهات الذكية</h1>
+        <p>تنبيهات فورية ومتعددة القنوات لضمان وصول المساعدة</p>
+    </div>
+
+    <div class="content-container">
+        <div class="feature-box" data-aos="fade-up">
+            <h2><i class="fas fa-broadcast-tower"></i> تنبيهات متعددة القنوات</h2>
+            <p>نظام التنبيهات يدعم多种 قنوات الإشعارات لضمان وصول رسالة الطوارئ إلى جهات الاتصال الموثقة بأسرع وقت ممكن. يمكن تخصيص القنوات حسب تفضيلاتك.</p>
+        </div>
+
+        <div class="alert-types" data-aos="fade-up">
+            <div class="alert-card"><i class="fas fa-sms"></i><h3>رسائل SMS</h3><p>إرسال موقعك مباشرة عبر رسالة نصية</p></div>
+            <div class="alert-card"><i class="fab fa-whatsapp"></i><h3>واتساب</h3><p>إشعار فوري عبر تطبيق واتساب</p></div>
+            <div class="alert-card"><i class="fas fa-phone-alt"></i><h3>اتصال تلقائي</h3><p>محاكاة مكالمة أو اتصال حقيقي</p></div>
+            <div class="alert-card"><i class="fas fa-envelope"></i><h3>البريد الإلكتروني</h3><p>إرسال تفاصيل كاملة مع خريطة الموقع</p></div>
+        </div>
+
+        <div class="feature-box" data-aos="fade-up">
+            <h2><i class="fas fa-sliders-h"></i> تخصيص إعدادات التنبيه</h2>
+            <p>يمكنك تخصيص طريقة التنبيه التي تناسبك، مثل: إرسال تنبيه لجميع جهات الاتصال دفعة واحدة، أو التنبيه فقط لجهة اتصال معينة حسب الموقف. يمكنك أيضاً تحديد إذا كان التنبيه يتضمن تسجيلاً صوتياً أم لا.</p>
+            <ul class="feature-list" style="list-style: none; margin-top: 1rem;">
+                <li><i class="fas fa-check-circle"></i> إرسال الموقع الجغرافي تلقائياً</li>
+                <li><i class="fas fa-check-circle"></i> تسجيل صوتي للبيئة المحيطة</li>
+                <li><i class="fas fa-check-circle"></i> إضافة رسالة نصية مخصصة</li>
+                <li><i class="fas fa-check-circle"></i> جدولة تنبيهات دورية للاطمئنان</li>
+            </ul>
+        </div>
+
+        <div class="stats-alerts" data-aos="fade-up">
+            <div class="stat-box"><div class="number">&lt; 1s</div><div class="label">زمن الإرسال</div></div>
+            <div class="stat-box"><div class="number">4+</div><div class="label">قنوات الإشعار</div></div>
+            <div class="stat-box"><div class="number">100%</div><div class="label">وصول مضمون</div></div>
+            <div class="stat-box"><div class="number">قابل</div><div class="label">للتخصيص الكامل</div></div>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="index.html" class="btn-back"><i class="fas fa-arrow-right"></i> العودة للرئيسية</a>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, duration: 800 });
+        fetch('navbar.html').then(res => res.text()).then(data => document.getElementById('navbar-placeholder').innerHTML = data);
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const p = document.createElement('div');
+                p.style.position = 'absolute';
+                p.style.width = Math.random() * 4 + 1 + 'px';
+                p.style.height = p.style.width;
+                p.style.backgroundColor = `rgba(255,255,255,${Math.random() * 0.5})`;
+                p.style.borderRadius = '50%';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.animation = `floatParticle ${Math.random() * 10 + 5}s linear infinite`;
+                container.appendChild(p);
+            }
+        }
+        createParticles();
+    </script>
+    <style>
+        .floating-particles div { position: absolute; animation: floatParticle linear infinite; }
+        @keyframes floatParticle { 0% { transform: translateY(100vh) translateX(0); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-20vh) translateX(50px); opacity: 0; } }
+    </style>
+</body>
+</html>

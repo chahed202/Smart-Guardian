@@ -1,0 +1,413 @@
+<!-- قائمة التنقل الفخمة - يتم تضمينها في كل الصفحات -->
+<nav class="main-navbar">
+    <div class="nav-container">
+        <div class="nav-logo">
+            <i class="fas fa-shield-alt"></i>
+            <span>Smart Guardian</span>
+        </div>
+        
+        <!-- الأقسام التي تتغير حسب حالة تسجيل الدخول -->
+        <div class="nav-links" id="navLinks">
+            <!-- الروابط قبل تسجيل الدخول (عامة) -->
+            <div id="guestLinks" style="display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap;">
+                <a href="index.html" class="nav-link"><i class="fas fa-home"></i><span>الرئيسية</span></a>
+                <a href="intro.html" class="nav-link"><i class="fas fa-info-circle"></i><span>عن التطبيق</span></a>
+                <a href="security.html" class="nav-link"><i class="fas fa-shield-alt"></i><span>الحماية الأمنية</span></a>
+                <a href="monitoring.html" class="nav-link"><i class="fas fa-eye"></i><span>المراقبة</span></a>
+                <a href="alerts.html" class="nav-link"><i class="fas fa-bell"></i><span>التنبيهات</span></a>
+                <a href="privacy.html" class="nav-link"><i class="fas fa-lock"></i><span>الخصوصية</span></a>
+                <a href="intro.html#features" class="nav-link"><i class="fas fa-star"></i><span>المميزات</span></a>
+                <a href="intro.html#stats" class="nav-link"><i class="fas fa-chart-line"></i><span>إحصائيات</span></a>
+                <a href="intro.html#contact" class="nav-link"><i class="fas fa-envelope"></i><span>اتصل بنا</span></a>
+            </div>
+            
+            <!-- الروابط بعد تسجيل الدخول (خاصة) -->
+            <div id="userLinks" style="display: none; gap: 1.2rem; align-items: center; flex-wrap: wrap;">
+                <a href="dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i><span>لوحة التحكم</span></a>
+                <a href="dashboard.html#sos" class="nav-link"><i class="fas fa-exclamation-triangle"></i><span>SOS</span></a>
+                <a href="profile.html" class="nav-link"><i class="fas fa-user-edit"></i><span>ملفي الشخصي</span></a>
+                <a href="security.html" class="nav-link"><i class="fas fa-shield-alt"></i><span>الحماية</span></a>
+                <a href="monitoring.html" class="nav-link"><i class="fas fa-eye"></i><span>المراقبة</span></a>
+                <a href="alerts.html" class="nav-link"><i class="fas fa-bell"></i><span>التنبيهات</span></a>
+                <a href="privacy.html" class="nav-link"><i class="fas fa-lock"></i><span>الخصوصية</span></a>
+                <a href="#" id="logoutBtnNav" class="nav-link logout-link"><i class="fas fa-sign-out-alt"></i><span>تسجيل الخروج</span></a>
+            </div>
+        </div>
+        
+        <div class="nav-actions">
+            <!-- زر قبل تسجيل الدخول -->
+            <a href="profile.html" class="nav-btn" id="guestBtn">
+                <i class="fas fa-user-plus"></i>
+                <span>ابدأ الآن</span>
+            </a>
+            
+            <!-- زر بعد تسجيل الدخول (اسم المستخدم) -->
+            <div id="userBtn" style="display: none;">
+                <div class="user-menu" id="userMenu">
+                    <div class="user-avatar" id="userAvatar">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userNameShort">المستخدم</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<style>
+    /* قائمة التنقل الفخمة */
+    .main-navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        background: rgba(10, 10, 30, 0.85);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    .main-navbar.scrolled {
+        background: rgba(5, 5, 20, 0.95);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .nav-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1.3rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #fff, #a855f7);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .nav-logo i {
+        font-size: 1.5rem;
+        color: #a855f7;
+        background: none;
+        -webkit-background-clip: unset;
+        background-clip: unset;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 1.2rem;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: all 0.3s;
+        padding: 0.5rem 0;
+        position: relative;
+    }
+
+    .nav-link i {
+        font-size: 0.9rem;
+    }
+
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #a855f7, #ec489a);
+        transition: width 0.3s;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+        width: 100%;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+        color: white;
+    }
+
+    .logout-link:hover {
+        color: #ff4444;
+    }
+    
+    .logout-link:hover::after {
+        background: linear-gradient(90deg, #ff4444, #ff8888);
+    }
+
+    .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .nav-btn {
+        background: linear-gradient(135deg, #a855f7, #ec489a);
+        color: white;
+        padding: 0.5rem 1.2rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .nav-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(168, 85, 247, 0.4);
+    }
+
+    /* قائمة المستخدم */
+    .user-menu {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+    }
+
+    .user-avatar {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(168, 85, 247, 0.2);
+        padding: 0.4rem 1rem;
+        border-radius: 50px;
+        transition: all 0.3s;
+    }
+
+    .user-avatar i {
+        font-size: 1.2rem;
+        color: #a855f7;
+    }
+
+    .user-avatar span {
+        color: white;
+        font-size: 0.9rem;
+    }
+
+    .user-avatar:hover {
+        background: rgba(168, 85, 247, 0.4);
+    }
+
+    .menu-toggle {
+        display: none;
+        cursor: pointer;
+        color: white;
+        font-size: 1.5rem;
+    }
+
+    /* سكرول ناعم */
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 80px;
+    }
+
+    /* للأقسام */
+    section[id] {
+        scroll-margin-top: 80px;
+    }
+
+    /* للهواتف */
+    @media (max-width: 992px) {
+        .nav-links {
+            gap: 0.8rem;
+        }
+        .nav-link span {
+            font-size: 0.8rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .nav-container {
+            padding: 0.8rem 1.5rem;
+        }
+
+        .menu-toggle {
+            display: block;
+        }
+
+        .nav-links {
+            position: fixed;
+            top: 65px;
+            right: -100%;
+            width: 80%;
+            height: calc(100vh - 65px);
+            background: rgba(10, 10, 30, 0.95);
+            backdrop-filter: blur(20px);
+            flex-direction: column;
+            justify-content: flex-start;
+            padding: 2rem;
+            transition: right 0.3s ease;
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            gap: 1rem;
+            overflow-y: auto;
+        }
+
+        .nav-links.active {
+            right: 0;
+        }
+
+        .nav-link {
+            width: 100%;
+            padding: 0.8rem;
+            justify-content: center;
+        }
+
+        .nav-link span {
+            font-size: 1rem;
+        }
+        
+        .guestLinks, #userLinks {
+            flex-direction: column;
+            width: 100%;
+        }
+    }
+</style>
+
+<script>
+    // التحقق من حالة تسجيل الدخول
+    function checkLoginStatus() {
+        const userProfile = localStorage.getItem('userProfile');
+        const guestLinks = document.getElementById('guestLinks');
+        const userLinks = document.getElementById('userLinks');
+        const guestBtn = document.getElementById('guestBtn');
+        const userBtn = document.getElementById('userBtn');
+        const userNameShort = document.getElementById('userNameShort');
+        
+        if (userProfile) {
+            // مستخدم مسجل دخول
+            const userData = JSON.parse(userProfile);
+            if (guestLinks) guestLinks.style.display = 'none';
+            if (userLinks) userLinks.style.display = 'flex';
+            if (guestBtn) guestBtn.style.display = 'none';
+            if (userBtn) userBtn.style.display = 'block';
+            if (userNameShort) userNameShort.textContent = userData.fullName?.split(' ')[0] || 'مستخدم';
+        } else {
+            // زائر (غير مسجل دخول)
+            if (guestLinks) guestLinks.style.display = 'flex';
+            if (userLinks) userLinks.style.display = 'none';
+            if (guestBtn) guestBtn.style.display = 'flex';
+            if (userBtn) userBtn.style.display = 'none';
+        }
+    }
+    
+    // تسجيل الخروج
+    function logout() {
+        localStorage.removeItem('userProfile');
+        window.location.href = 'index.html';
+    }
+    
+    // تأثير التمرير على القائمة
+    window.addEventListener('scroll', function() {
+        const navbar = document.querySelector('.main-navbar');
+        if (navbar) {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        }
+    });
+
+    // قائمة الهاتف
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    if (menuToggle) {
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    }
+
+    // إغلاق القائمة عند الضغط على رابط
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+        });
+    });
+    
+    // زر تسجيل الخروج
+    const logoutBtn = document.getElementById('logoutBtnNav');
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            logout();
+        });
+    }
+
+    // تفعيل الرابط النشط حسب الصفحة الحالية
+    function setActiveLink() {
+        const currentPath = window.location.pathname.split('/').pop();
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.classList.remove('active');
+            const href = link.getAttribute('href');
+            
+            if (href && href === currentPath) {
+                link.classList.add('active');
+            }
+            else if ((currentPath === '' || currentPath === 'index.html') && href === 'index.html') {
+                link.classList.add('active');
+            }
+            else if (href && href.includes('#') && currentPath === 'intro.html') {
+                const hash = window.location.hash;
+                if (hash && href.includes(hash)) {
+                    link.classList.add('active');
+                }
+            }
+        });
+    }
+    
+    // تشغيل الوظائف عند تحميل الصفحة
+    checkLoginStatus();
+    setActiveLink();
+    
+    // تفعيل الرابط في intro.html عند التمرير إلى الأقسام
+    if (window.location.pathname.includes('intro.html')) {
+        const sections = document.querySelectorAll('section');
+        const navLinksItems = document.querySelectorAll('.nav-link');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinksItems.forEach(link => {
+                link.classList.remove('active');
+                const href = link.getAttribute('href');
+                if (href && href.includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    }
+</script>
